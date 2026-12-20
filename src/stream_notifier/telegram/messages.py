@@ -8,9 +8,10 @@ from stream_notifier.exceptions import TelegramNotificationError
 from stream_notifier.shared import MultipartFormData, raise_for_status
 from stream_notifier.telegram.schemas import (
     TelegramMessageEntity,
-    TelegramResponse,
+    TelegramPhotoResponse,
     TelegramSendMessageRequest,
     TelegramSendPhotoRequest,
+    TelegramTextResponse,
 )
 
 if TYPE_CHECKING:
@@ -32,7 +33,7 @@ def _get_image(
     return str(image), None
 
 
-async def send_photo_to_telegram(client: "NotifierClient") -> TelegramResponse:
+async def send_photo_to_telegram(client: "NotifierClient") -> TelegramPhotoResponse:
     if not client.telegram_config:
         raise TelegramNotificationError("No Telegram config provided.")
 
@@ -60,10 +61,10 @@ async def send_photo_to_telegram(client: "NotifierClient") -> TelegramResponse:
         files=multipart_data,
     )
     raise_for_status(response)
-    return TelegramResponse.model_validate(response.json())
+    return TelegramPhotoResponse.model_validate(response.json())
 
 
-async def send_text_to_telegram(client: "NotifierClient") -> TelegramResponse:
+async def send_text_to_telegram(client: "NotifierClient") -> TelegramTextResponse:
     if not client.telegram_config:
         raise TelegramNotificationError("No Telegram config provided.")
 
@@ -82,4 +83,4 @@ async def send_text_to_telegram(client: "NotifierClient") -> TelegramResponse:
 
     response = await client.request(method="POST", url=url, data=payload)
     raise_for_status(response)
-    return TelegramResponse.model_validate(response.json())
+    return TelegramTextResponse.model_validate(response.json())

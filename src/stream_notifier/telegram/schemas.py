@@ -94,8 +94,15 @@ class TelegramSendPhotoResponse(TelegramBaseChatResponse):
     model_config = response_model_config
 
 
-class TelegramResponse(BaseModel):
+class TelegramTextResponse(BaseModel):
     ok: bool
-    result: TelegramSendMessageResponse | TelegramSendPhotoResponse
+    result: TelegramSendMessageResponse
+
+    model_config = response_model_config
+
+
+class TelegramPhotoResponse(BaseModel):
+    ok: bool
+    result: TelegramSendPhotoResponse
 
     model_config = response_model_config

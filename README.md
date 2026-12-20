@@ -2,8 +2,8 @@
   <h1>stream-notifier</h1>
   <div>
     <!-- TODO: update link -->
-    <a href="https://github.com/zatinu322/stream-notifier/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Version-v2.0.0-darkgreen?style=for-the-badge" alt="Version"/></a>
-    <img src="https://img.shields.io/badge/Release_date-09/11/2026-darkgreen?style=for-the-badge" alt="Latest release"/>
+    <a href="https://github.com/zatinu322/stream-notifier/releases/tag/v2.0.1"><img src="https://img.shields.io/badge/Version-v2.0.1-darkgreen?style=for-the-badge" alt="Version"/></a>
+    <img src="https://img.shields.io/badge/Release_date-20/12/2026-darkgreen?style=for-the-badge" alt="Latest release"/>
   </div>
 
   <p>Python library for sending messages to social media platforms. Supports Discord, Telegram and VK.</p>
@@ -29,7 +29,7 @@
 #### Latest version
 ```shell
 uv add "git+https://github.com/zatinu322/stream-notifier@main"  # latest version
-uv add "git+https://github.com/zatinu322/stream-notifier@v1.0.0"  # specific version
+uv add "git+https://github.com/zatinu322/stream-notifier@v2.0.0"  # specific version
 ```
 
 #### Specific version
