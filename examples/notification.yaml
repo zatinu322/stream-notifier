@@ -13,6 +13,8 @@ embeds:
 
 send_discord_text: true
 
+disable_notification: false
+
 roles_to_mention:
   - "1270388891739750584"
 users_to_mention:

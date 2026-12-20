@@ -61,6 +61,9 @@ class TelegramConfig(BaseModel):
     has_spoiler: bool = False
     """Hide image with spoiler."""
 
+    disable_notification: bool = False
+    "Send message without notification."
+
     model_config = model_config
 
 

@@ -37,6 +37,8 @@ class TelegramSendMessageRequest(BaseModel):
     text: str = Field(min_length=1, max_length=4096)
     entities: str | None = None
     """JSON-строка."""
+    disable_notification: bool = False
+    """Send message without notification."""
 
     model_config = request_model_config
 
@@ -50,6 +52,9 @@ class TelegramSendPhotoRequest(BaseModel):
     caption: str = Field("", max_length=1024)
     caption_entities: str | None = None
     """JSON-строка."""
+
+    disable_notification: bool = False
+    """Send message without notification."""
 
     model_config = request_model_config
 
@@ -65,7 +70,7 @@ class TelegramChat(BaseModel):
 
 class TelegramBaseChatResponse(BaseModel):
     message_id: int
-    from_: TelegramUser | None = Field(alias="from")
+    from_: TelegramUser | None = Field(alias="from", default=None)
     chat: TelegramChat | None
     date: datetime | None
 

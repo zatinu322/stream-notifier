@@ -22,6 +22,7 @@ async def main() -> None:
         message_text=message_text,
         image=image_bytes,
         has_spoiler=True,
+        disable_notification=False,
     )
 
     discord_config = DiscordConfig(

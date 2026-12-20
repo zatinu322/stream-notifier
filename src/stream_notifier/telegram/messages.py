@@ -52,6 +52,7 @@ async def send_photo_to_telegram(client: "NotifierClient") -> TelegramPhotoRespo
             TelegramMessageEntity.model_validate(entity).model_dump(exclude_none=True)
             for entity in telegram_entities
         ]),
+        disable_notification=client.telegram_config.disable_notification,
     ).model_dump(exclude_none=True)
 
     response = await client.request(
@@ -79,6 +80,7 @@ async def send_text_to_telegram(client: "NotifierClient") -> TelegramTextRespons
             TelegramMessageEntity.model_validate(entity).model_dump(exclude_none=True)
             for entity in telegram_entities
         ]),
+        disable_notification=client.telegram_config.disable_notification,
     ).model_dump(exclude_none=True)
 
     response = await client.request(method="POST", url=url, data=payload)

@@ -2,7 +2,7 @@
   <h1>stream-notifier</h1>
   <div>
     <!-- TODO: update link -->
-    <a href="https://github.com/zatinu322/stream-notifier/releases/tag/v2.0.1"><img src="https://img.shields.io/badge/Version-v2.0.1-darkgreen?style=for-the-badge" alt="Version"/></a>
+    <a href="https://github.com/zatinu322/stream-notifier/releases/tag/v2.0.2"><img src="https://img.shields.io/badge/Version-v2.0.2-darkgreen?style=for-the-badge" alt="Version"/></a>
     <img src="https://img.shields.io/badge/Release_date-20/12/2026-darkgreen?style=for-the-badge" alt="Latest release"/>
   </div>
 
