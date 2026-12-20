@@ -1,5 +1,9 @@
 # Changelog
 
+### v2.0.1 - 2026-12-20
+
+- Fix Telegram response validation.
+
 ### v2.0.0 - 2026-11-09
 
 - Fix crash when Discord embeds was not set.

@@ -6,7 +6,7 @@ from stream_notifier.discord.messages import send_discord_notification
 from stream_notifier.discord.schemas import DiscordSendMessageResponse
 from stream_notifier.exceptions import DiscordNotificationError, TelegramNotificationError, VKNotificationError
 from stream_notifier.telegram.messages import send_photo_to_telegram, send_text_to_telegram
-from stream_notifier.telegram.schemas import TelegramResponse
+from stream_notifier.telegram.schemas import TelegramPhotoResponse, TelegramTextResponse
 from stream_notifier.vk.messages import send_vk_notification
 from stream_notifier.vk.schemas import VKSendMessageResponse
 
@@ -32,7 +32,7 @@ class NotifierClient(AsyncClient):
         except (RequestError, RetryError) as e:
             raise DiscordNotificationError from e
 
-    async def send_telegram(self) -> TelegramResponse:
+    async def send_telegram(self) -> TelegramTextResponse | TelegramPhotoResponse:
         try:
             if self.telegram_config and self.telegram_config.image:
                 return await send_photo_to_telegram(self)
