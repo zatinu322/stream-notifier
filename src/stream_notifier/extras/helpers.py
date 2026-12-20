@@ -47,6 +47,7 @@ def get_platform_configs(
         message_text=notification.text,
         image=notification.image,
         has_spoiler=notification.image_spoiler,
+        disable_notification=notification.disable_notification,
     )
 
     discord_embeds = _get_discord_embeds(notification)

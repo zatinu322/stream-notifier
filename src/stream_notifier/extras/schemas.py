@@ -63,6 +63,9 @@ class Notification(BaseModel):
 
     embeds: list[DiscordEmbed] = Field(default_factory=list)
 
+    disable_notification: bool = False
+    """Send telegram message without notification."""
+
     send_discord_text: bool = True
     """Omit message text when image or embed is provided."""
 

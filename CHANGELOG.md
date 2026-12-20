@@ -1,5 +1,10 @@
 # Changelog
 
+### v2.0.2 - 2026-12-20
+
+- Fix Telegram response validation.
+- Add `disable_notification` field to Telegram Response.
+
 ### v2.0.1 - 2026-12-20
 
 - Fix Telegram response validation.
